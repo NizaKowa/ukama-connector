@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./certs:/mosquitto/config/
+    networks:
+      - ukama_network
+
+  ukama-connector:
+    build: .
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./certs:/app/certs
+    networks:
+      - ukama_network
+
+networks:
+  ukama_network:
+    driver: bridge
