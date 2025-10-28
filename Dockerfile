@@ -9,9 +9,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the Python script and the security certificates
-COPY data_publisher.py .
+COPY ukama_connector.py .
 # Copy the entire certs folder. This MUST be secure on the client machine.
 COPY certs/ ./certs/ 
 
 # Command to run the application when the container starts
-CMD ["python", "data_publisher.py"]
+CMD ["python", "ukama_connector.py"]
